@@ -61,7 +61,7 @@ export const mapBackendOrderToFrontend = (raw: any): Order => {
   const mappedTickets: Ticket[] = rawTickets.map((t: any) => {
     const rawName = t.tariffName || t.TariffName || t.entranceType || t.EntranceType || "";
     return {
-      id: t.id || t.Id || Math.random().toString(),
+      id: t.id || t.Id || t.ticketId || t.TicketId || Math.random().toString(),
       ticketCode: t.ticketCode || t.TicketCode || "",
       displayName: formatTicketName(rawName),
       tariffName: formatTicketName(rawName),
