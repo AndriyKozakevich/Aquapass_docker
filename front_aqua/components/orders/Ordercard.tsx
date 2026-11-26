@@ -11,15 +11,20 @@ interface OrderCardProps {
 export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const opDateStr = order.createdAt 
+  const opDateStr = order.createdAt
     ? order.createdAt.toLocaleString("uk-UA", {
-        day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
       })
     : "—";
 
-    const eventDateStr = order.visitDate ? order.visitDate.toLocaleDateString("uk-UA") : "—";
+  const eventDateStr = order.visitDate
+    ? order.visitDate.toLocaleDateString("uk-UA")
+    : "—";
 
-    const isWeekend = order.visitDate 
+  const isWeekend = order.visitDate
     ? order.visitDate.getDay() === 0 || order.visitDate.getDay() === 6
     : false;
   const tariffDayLabel = isWeekend ? "Вихідний" : "Будній";
@@ -30,20 +35,23 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
   let statusBorderColor = "bg-emerald-500";
   let badgeColor = "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
 
-  if (order.presentation.type === "validated") {
+  if (order.presentation.type === "pending") {
+    statusBorderColor = "bg-amber-500";
+    badgeColor = "bg-amber-500/20 text-amber-400 border-amber-500/30";
+  } else if (order.presentation.type === "validated") {
     statusBorderColor = "bg-purple-500";
     badgeColor = "bg-purple-500/20 text-purple-400 border-purple-500/30";
   } else if (order.presentation.type === "cancelled") {
     statusBorderColor = "bg-slate-500";
     badgeColor = "bg-slate-500/20 text-slate-400 border-slate-500/30";
   }
+
   return (
     <div className="bg-slate-900 border border-slate-800/90 rounded-2xl overflow-hidden shadow-lg flex flex-col lg:flex-row items-stretch">
       {/* Ліва лінія статусу */}
       <div className={`w-full lg:w-2 shrink-0 h-1.5 lg:h-auto ${statusBorderColor}`} />
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800/80 items-stretch">
-        
         {/* 1. Інформація про замовлення */}
         <div className="p-4 lg:col-span-3 space-y-2 flex flex-col justify-center">
           <div className="flex items-center justify-between">
@@ -71,7 +79,7 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
           </div>
         </div>
 
-        {/* 2. Гість (Дані вже чисті, ніяких ||) */}
+        {/* 2. Гість */}
         <div className="p-4 lg:col-span-2 space-y-1.5 flex flex-col justify-center">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5">
             Гість
@@ -100,7 +108,10 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
           ) : (
             <div className="space-y-1.5">
               {displayedTickets.map((t) => (
-                <div key={t.id} className="bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800/80 text-xs flex items-center justify-between gap-2">
+                <div
+                  key={t.id}
+                  className="bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800/80 text-xs flex items-center justify-between gap-2"
+                >
                   <div className="flex items-center gap-1.5 truncate">
                     {t.isBungalow ? (
                       <span className="text-amber-400 font-medium">🛖 Бунгало</span>
@@ -144,7 +155,9 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
 
         {/* 5. Статус */}
         <div className="p-4 lg:col-span-1 flex flex-col justify-center items-start lg:items-center">
-          <span className={`text-[11px] px-2.5 py-1 rounded-full border font-bold uppercase tracking-wider text-center ${badgeColor}`}>
+          <span
+            className={`text-[11px] px-2.5 py-1 rounded-full border font-bold uppercase tracking-wider text-center ${badgeColor}`}
+          >
             {order.presentation.label}
           </span>
         </div>
@@ -152,7 +165,7 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
         {/* 6. Кнопка чека */}
         <div className="p-4 lg:col-span-1 flex items-center justify-center">
           <button
-            onClick={onOpenReceipt} // Викликаємо делегат, переданий зверху!
+            onClick={onOpenReceipt}
             className="w-full bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white px-2.5 py-2.5 rounded-xl text-xs font-semibold transition border border-slate-700 hover:border-sky-500 shadow-sm text-center"
           >
             🧾 Чек

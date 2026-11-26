@@ -1,16 +1,17 @@
 using AquaPass.Data;
 using AquaPass.Hubs;
 using AquaPass.Services;
+using AquaPass.Services.Payments;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Microsoft.OpenApi.Models;
 using QuestPDF.Infrastructure;
+using Serilog;
 using StackExchange.Redis;
 using System.Text;
 using System.Text.Json.Serialization;
-using Serilog;
 
 namespace AquaPass
 {
@@ -60,12 +61,11 @@ namespace AquaPass
                 builder.Services.AddScoped<ITicketPdfGenerator, TicketPdfGenerator>();
                 builder.Services.AddScoped<IEmailService, EmailService>();
                 //builder.Services.AddHttpClient<IPaymentService, MonobankPaymentService>();   
-                builder.Services.AddHttpClient<IPaymentService, MockPaymentService>();
 
                 builder.Services.AddSingleton<ISunbedHoldService, SunbedHoldService>();
                 builder.Services.AddSignalR();
 
-                var jwtKey = builder.Configuration["Jwt:Key"] ?? "MineSuperSecretKeyThatIsAtLeast32BytesLong!";
+                var jwtKey = builder.Configuration["Jwt:Key"];
 
                 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                     .AddJwtBearer(options =>
@@ -81,6 +81,18 @@ namespace AquaPass
                             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
                         };
                     });
+                builder.Services.Configure<MonobankSettings>(
+                    builder.Configuration.GetSection(MonobankSettings.SectionName));
+                builder.Services.AddMemoryCache();
+
+                builder.Services.Configure<MonobankSettings>(
+                    builder.Configuration.GetSection(MonobankSettings.SectionName));
+
+                // Реєструємо Monobank як один із провайдерів IPaymentProvider
+                builder.Services.AddHttpClient<IPaymentProvider, MonobankPaymentProvider>();
+
+                // Реєструємо головний сервіс оплат
+                builder.Services.AddScoped<IPaymentService, PaymentService>();
 
                 builder.Services.AddEndpointsApiExplorer();
                 builder.Services.AddSwaggerGen(options =>

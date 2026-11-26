@@ -65,7 +65,7 @@ export const BookingService = {
   },
 
   async createMonobankCheckout(orderId: string): Promise<string> {
-    const res = await fetchClient(`/Payments/create-checkout/${orderId}`, {
+    const res = await fetchClient(`/Payment/create/${orderId}`, {
       method: "POST"
     });
     const data = await res.json();

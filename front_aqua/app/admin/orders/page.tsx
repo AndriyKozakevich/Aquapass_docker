@@ -102,7 +102,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL
     let activeOrdersCount = 0;
 
     orders.forEach((o) => {
-      if (o.presentation.type !== "cancelled") {
+      if (o.presentation.type === "paid" || o.presentation.type === "validated") {
         totalRevenue += o.totalAmount;
         activeOrdersCount++;
       }

@@ -32,6 +32,9 @@ services:
       - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=aquapass_db;Username=postgres;Password=${DB_PASSWORD}
       - ConnectionStrings__Redis=redis:6379
       - ASPNETCORE_ENVIRONMENT=Development
+      - Monobank__Token=${MONOBANK_TOKEN}
+      - Monobank__WebhookUrl=${MONOBANK_WEBHOOK_URL}
+      - Monobank__RedirectUrl=${MONOBANK_REDIRECT_URL}
     depends_on:
       - postgres
       - redis

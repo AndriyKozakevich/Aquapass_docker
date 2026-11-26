@@ -10,7 +10,7 @@ import { SelectedSunbedItem, ExtraItem } from "@/types/booking";
 
 import BookingCart from "@/components/booking/BookingCart";
 import SunbedMap from "@/components/booking/SunbedMap";
-import OrderSuccessCard from "@/components/booking/OrderSuccessCard"; // Виправили імпорт
+import OrderSuccessCard from "@/components/booking/OrderSuccessCard";
 
 function getOrCreateHoldToken(): string {
   if (typeof window === "undefined") return "";

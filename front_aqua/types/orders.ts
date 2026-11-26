@@ -2,6 +2,7 @@ export interface Ticket {
   id: string;
   ticketCode: string;
   tariffName: string;
+  displayName: string;
   price: number;
   status: string;
   sunbedInfo: string | null;
@@ -32,6 +33,6 @@ export interface Order {
   
   presentation: {
     label: string;
-    type: "paid" | "validated" | "cancelled";
+    type: "pending" | "paid" | "validated" | "cancelled";
   };
 }
