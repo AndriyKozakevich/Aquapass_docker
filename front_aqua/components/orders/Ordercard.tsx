@@ -107,10 +107,10 @@ export default function OrderCard({ order, onOpenReceipt }: OrderCardProps) {
                     ) : t.sunbedInfo ? (
                       <span className="text-emerald-400 font-bold">🏖️ {t.sunbedInfo}</span>
                     ) : (
-                      <span className="text-slate-200 font-medium">🎟️ {t.displayName}</span>
+                      <span className="text-slate-200 font-medium">🎟️ {t.tariffName}</span>
                     )}
 
-                    {t.isChild && !t.displayName.includes("Дитячий") && (
+                    {t.isChild && !t.tariffName.includes("Дитячий") && (
                       <span className="text-amber-300 text-[11px] font-semibold shrink-0">
                         (Дитячий)
                       </span>
